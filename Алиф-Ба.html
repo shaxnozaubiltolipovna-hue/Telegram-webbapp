@@ -1,0 +1,663 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Алиф-Ба</title>
+<meta name="claude:search" content="Араб тилини нолдан ўрганиш учун ўзбекча машқ саҳифаси. 28 та араб ҳарфи, ҳар бирининг талаффузи, ҳарфнинг тўрт шакли, ҳаракатлар (унлилар), биринчи сўзлар ва тест машқлари бор; ўрганилган ҳарфлар белгилаб борилади. Араб алифбоси ўқув иловаси, рангли карточкалар ва викторина услубида. Ҳарф ва сўзларни овозли тинглаш мумкин, ҳар бир ҳарфнинг русча овозли тушунтириши бор.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  /* Layout: phone-first lesson app. Brand bar on top, one column of content, fixed four-tab bar at the bottom. Samarkand tile-blue ground, turquoise accent. */
+  --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#E4EDEE; --fg:#12263A; --muted:#4F6577; --line:#C9D7DB;
+  --accent:#0B7A87; --accent-fg:#FFFFFF; --accent-soft:#D5ECEF; --accent-ink:#075A64;
+  --good:#1B7A4B; --good-soft:#D6EEDF; --bad:#B0352C; --bad-soft:#F6D9D5;
+  --font-body:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-ar:'Amiri','Noto Naskh Arabic','Scheherazade New','Geeza Pro','Traditional Arabic',serif;
+}
+/* Oq fon: sahifa har doim yorug' ko'rinadi, qorong'i rejim yo'q. */
+
+:root{
+  --c1:#0B7A87; --c1s:#D5ECEF;
+  --c2:#C2410C; --c2s:#FDE3D3;
+  --c3:#6D3FC4; --c3s:#E7DEFA;
+  --c4:#1B7A4B; --c4s:#D6EEDF;
+  --c5:#B8326B; --c5s:#F8DCE8;
+  --c6:#946200; --c6s:#FAEBC4;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:1.0625rem;line-height:1.55;
+  padding-block:20px 130px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:1.65rem;line-height:1.2;margin:0 0 6px;font-weight:800;text-wrap:balance}
+h2{font-size:1.15rem;line-height:1.3;margin:0 0 8px;font-weight:800;text-wrap:balance}
+p{margin:0 0 10px}
+p:last-child{margin-bottom:0}
+.muted{color:var(--muted)}
+.s{font-size:.9rem}
+.ar{font-family:var(--font-ar);direction:rtl;unicode-bidi:isolate;line-height:1.7}
+.hit{color:var(--hc,var(--accent-ink));font-weight:700}
+#app h2{color:var(--hc,var(--fg))}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+.logo{font-family:var(--font-ar);font-size:2.1rem;line-height:1.4;font-weight:700;color:var(--accent-ink)}
+.name{font-weight:800;font-size:1.1rem;letter-spacing:.02em}
+.pill{flex:none;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;font-size:.9rem;padding:6px 12px;border-radius:99px;font-variant-numeric:tabular-nums}
+
+.stack{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+.center{text-align:center}
+.row{display:flex;align-items:center;gap:12px}
+.between{justify-content:space-between}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.bar{height:10px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 20px;border:0;border-radius:14px;background:var(--accent);color:var(--accent-fg);font:inherit;font-weight:800;text-align:center;cursor:pointer}
+.btn.ghost{background:var(--surface-2);color:var(--fg)}
+.btn.ok{background:var(--good-soft);color:var(--good);box-shadow:inset 0 0 0 2px var(--good)}
+.btn:disabled,.chip:disabled{opacity:.45;cursor:default}
+.btn.block{width:100%}
+.link{background:none;border:0;padding:8px 0;font:inherit;font-weight:800;color:var(--accent-ink);cursor:pointer}
+.icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:12px;background:var(--accent-soft);color:var(--accent-ink);cursor:pointer;flex:none}
+button:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (min-width:620px){.grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.tile{position:relative;direction:ltr;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:98px;padding:10px 4px 8px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;color:var(--fg);font:inherit;cursor:pointer}
+.tile .g{font-family:var(--font-ar);font-size:2.5rem;line-height:1.5}
+.tile .nm{font-size:.8rem;font-weight:700;color:var(--muted);line-height:1.2;text-align:center}
+.tile .no{position:absolute;top:6px;left:9px;font-size:.7rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tile .ck{position:absolute;top:5px;right:6px;width:16px;height:16px;color:var(--accent-ink)}
+.hue0{--hc:var(--c1);--hs:var(--c1s)}
+.hue1{--hc:var(--c2);--hs:var(--c2s)}
+.hue2{--hc:var(--c3);--hs:var(--c3s)}
+.hue3{--hc:var(--c4);--hs:var(--c4s)}
+.hue4{--hc:var(--c5);--hs:var(--c5s)}
+.hue5{--hc:var(--c6);--hs:var(--c6s)}
+.tile.hu{background:var(--hs);border-color:var(--hs)}
+.tile.hu .g,.tile.hu .ck{color:var(--hc)}
+.tile.hu.done{border-color:var(--hc)}
+
+.big{font-family:var(--font-ar);font-size:7.5rem;line-height:1.4;color:var(--accent-ink)}
+.forms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.form{background:var(--hs,var(--surface-2));border-radius:14px;padding:8px 2px 10px;text-align:center}
+.form .g{font-family:var(--font-ar);font-size:2.4rem;line-height:1.6;color:var(--hc,inherit)}
+.form .lb{font-size:.75rem;font-weight:700;color:var(--muted)}
+.word{font-size:3rem;line-height:1.6;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 16px;border:2px solid var(--line);border-radius:99px;background:var(--surface);color:var(--fg);font:inherit;font-weight:700;cursor:pointer}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.sims{display:flex;flex-wrap:wrap;gap:8px}
+.sim{display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);color:var(--fg);font:inherit;font-weight:700;cursor:pointer}
+.sim .g{font-family:var(--font-ar);font-size:1.9rem;line-height:1.4}
+.note{background:var(--surface-2);border-radius:12px;padding:10px 12px;font-size:.92rem;color:var(--muted)}
+
+select{width:100%;min-height:52px;padding:10px 12px;margin:6px 0 14px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);font:inherit;font-size:1.1rem}
+label{font-weight:700}
+.urow{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.urow:first-child{border-top:0}
+.ug{background:var(--c3s);color:var(--c3);border-radius:12px;text-align:center;font-family:var(--font-ar);font-size:2.4rem;line-height:1.8}
+.us{font-weight:800;font-size:1.3rem;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+
+.wrow{padding:14px 0;border-top:1px solid var(--line)}
+.wrow:first-of-type{border-top:0}
+.wa{font-size:2.2rem;line-height:1.7;text-align:right}
+.wm{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wm b{display:block}
+
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{min-height:68px;padding:10px;border:2px solid var(--line);border-radius:16px;background:var(--surface);color:var(--fg);font:inherit;font-weight:800;font-size:1.1rem;cursor:pointer}
+.opt.glyph{font-family:var(--font-ar);font-weight:400;font-size:2.8rem;line-height:1.5}
+.opt.ok{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.opt.no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.opt.ok::after{content:"  \2713"}
+.opt.no::after{content:"  \2717"}
+.opt:disabled{cursor:default}
+.fb{font-weight:800;font-size:1.1rem}
+.fb.ok{color:var(--good)}
+.fb.no{color:var(--bad)}
+.score{font-size:3rem;font-weight:800;line-height:1.1;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tabs-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 0}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:62px;border:0;border-radius:14px;background:none;color:var(--muted);font:inherit;font-size:.78rem;font-weight:800;cursor:pointer}
+.tabs button .ic{font-family:var(--font-ar);font-size:1.7rem;line-height:1.3;direction:rtl}
+.tabs button[aria-current="page"]{background:var(--accent-soft);color:var(--accent-ink)}
+
+#toast{position:fixed;z-index:30;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px));max-width:688px;margin:0 auto;background:var(--fg);color:var(--bg);padding:12px 16px;border-radius:14px;font-weight:700;font-size:.95rem}
+
+.stripe{display:flex;height:6px;border-radius:99px;overflow:hidden;margin:-8px 0 18px}
+.stripe i{flex:1}
+.hello{font-weight:800;color:var(--accent-ink);margin-bottom:6px}
+.hero{background:var(--hs);border-color:var(--hs)}
+.hero .big,.hero h1{color:var(--hc)}
+.hero .btn:not(.ghost){background:var(--hc);color:var(--surface)}
+.hero .btn.ghost{background:var(--surface);color:var(--hc)}
+.opt:not(.ok):not(.no):nth-child(1){border-color:var(--c1);background:var(--c1s)}
+.opt:not(.ok):not(.no):nth-child(2){border-color:var(--c2);background:var(--c2s)}
+.opt:not(.ok):not(.no):nth-child(3){border-color:var(--c3);background:var(--c3s)}
+.opt:not(.ok):not(.no):nth-child(4){border-color:var(--c6);background:var(--c6s)}
+.tabs button[data-go="harflar"]{--tc:var(--c1);--ts:var(--c1s)}
+.tabs button[data-go="unlilar"]{--tc:var(--c3);--ts:var(--c3s)}
+.tabs button[data-go="sozlar"]{--tc:var(--c4);--ts:var(--c4s)}
+.tabs button[data-go="mashq"]{--tc:var(--c2);--ts:var(--c2s)}
+.tabs button .ic{color:var(--tc)}
+.tabs button[data-go][aria-current="page"]{background:var(--ts);color:var(--tc)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="logo" lang="ar" dir="rtl">ألف باء</span><span class="name">Alif-Ba</span></div>
+    <div class="row" style="gap:8px"><div class="pill" id="pill"></div><button class="icon" id="snd" data-sound="1" aria-label="Ovoz"></button></div>
+  </header>
+  <div class="stripe" aria-hidden="true"><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i><i style="background:var(--c5)"></i><i style="background:var(--c6)"></i></div>
+  <main id="app" class="stack"></main>
+</div>
+
+<nav class="tabs" aria-label="Bo'limlar">
+  <div class="tabs-in" id="tabs">
+    <button data-go="harflar"><span class="ic" lang="ar">ب</span>Harflar</button>
+    <button data-go="unlilar"><span class="ic" lang="ar">بَ</span>Unlilar</button>
+    <button data-go="sozlar"><span class="ic" lang="ar">كلمة</span>So'zlar</button>
+    <button data-go="mashq"><span class="ic" lang="ar">؟</span>Mashq</button>
+  </div>
+</nav>
+<div id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- Ma'lumotlar ---------- */
+var L=[
+{c:"ا",n:"Alif",ar:"أَلِف",t:"",d:"Nuqtasiz",nc:1,s:"Cho'ziq a unlisi: a ni uzoqroq cho'zib aytiladi. So'z boshida hamza (ء) bilan birga a, i yoki u deb o'qiladi.",w:"أُمّ",wt:"umm",wm:"ona"},
+{c:"ب",n:"Ba",ar:"بَاء",t:"b",g:"b",d:"1 nuqta, pastda",s:"O'zbekcha «b» kabi.",w:"بَيْت",wt:"bayt",wm:"uy"},
+{c:"ت",n:"Ta",ar:"تَاء",t:"t",g:"b",d:"2 nuqta, tepada",s:"O'zbekcha «t» kabi.",w:"تُفَّاح",wt:"tuffāh",wm:"olma"},
+{c:"ث",n:"Sa",ar:"ثَاء",t:"s",g:"b",d:"3 nuqta, tepada",s:"Til uchini tishlar orasiga qo'yib, havoni tishlar orasidan chiqarib «s» deng.",w:"ثَعْلَب",wt:"sa'lab",wm:"tulki"},
+{c:"ج",n:"Jim",ar:"جِيم",t:"j",g:"j",d:"1 nuqta, pastda",s:"O'zbekcha «j» kabi (jon).",w:"جَمَل",wt:"jamal",wm:"tuya"},
+{c:"ح",n:"Ha (qattiq)",ar:"حَاء",t:"h",g:"j",d:"Nuqtasiz",s:"Tomoqdan chiqadigan kuchli «h». Oynaga nafas urgandek, o'zbekcha «h» dan chuqurroq va xirillagan. Ovozini ko'p tinglang.",w:"حَلِيب",wt:"halīb",wm:"sut"},
+{c:"خ",n:"Xa",ar:"خَاء",t:"x",g:"j",d:"1 nuqta, tepada",s:"O'zbekcha «x» kabi (xona).",w:"خُبْز",wt:"xubz",wm:"non"},
+{c:"د",n:"Dal",ar:"دَال",t:"d",g:"d",d:"Nuqtasiz",nc:1,s:"O'zbekcha «d» kabi.",w:"دَرْس",wt:"dars",wm:"dars"},
+{c:"ذ",n:"Zal",ar:"ذَال",t:"z",g:"d",d:"1 nuqta, tepada",nc:1,s:"Til uchini tishlar orasiga qo'yib, ovoz chiqarib «z» deng.",w:"ذَهَب",wt:"zahab",wm:"oltin"},
+{c:"ر",n:"Ra",ar:"رَاء",t:"r",g:"r",d:"Nuqtasiz",nc:1,s:"Til uchi titraydigan «r», o'zbekcha «r» kabi.",w:"رَجُل",wt:"rajul",wm:"erkak"},
+{c:"ز",n:"Zay",ar:"زَاي",t:"z",g:"r",d:"1 nuqta, tepada",nc:1,s:"O'zbekcha «z» kabi.",w:"زَهْرَة",wt:"zahra",wm:"gul"},
+{c:"س",n:"Sin",ar:"سِين",t:"s",g:"s",d:"Nuqtasiz",s:"O'zbekcha «s» kabi.",w:"سَمَك",wt:"samak",wm:"baliq"},
+{c:"ش",n:"Shin",ar:"شِين",t:"sh",g:"s",d:"3 nuqta, tepada",s:"O'zbekcha «sh» kabi.",w:"شَمْس",wt:"shams",wm:"quyosh"},
+{c:"ص",n:"Sod",ar:"صَاد",t:"s",g:"S",d:"Nuqtasiz",s:"Qalin, og'ir «s». Til orqaga tortilib, og'iz to'lgandek aytiladi.",w:"صَبَاح",wt:"sabāh",wm:"ertalab"},
+{c:"ض",n:"Dod",ar:"ضَاد",t:"d",g:"S",d:"1 nuqta, tepada",s:"Qalin, og'ir «d». Og'iz to'lgandek aytiladi.",w:"ضِفْدَع",wt:"difda'",wm:"baqa"},
+{c:"ط",n:"To",ar:"طَاء",t:"t",g:"T",d:"Nuqtasiz",s:"Qalin «t». Og'iz to'lgandek aytiladi.",w:"طِفْل",wt:"tifl",wm:"bola"},
+{c:"ظ",n:"Zo",ar:"ظَاء",t:"z",g:"T",d:"1 nuqta, tepada",s:"Qalin «z». Til uchi tishlar orasida, og'iz to'lgandek aytiladi.",w:"ظَرْف",wt:"zarf",wm:"konvert"},
+{c:"ع",n:"Ayn",ar:"عَيْن",t:"'",g:"A",d:"Nuqtasiz",s:"Tomoqning chuqurligidan chiqadigan tovush: tomoqni biroz qisib «a» deng. O'zbek tilida bunday tovush yo'q, ko'p takrorlash kerak.",w:"عَيْن",wt:"ayn",wm:"ko'z"},
+{c:"غ",n:"G'ayn",ar:"غَيْن",t:"g'",g:"A",d:"1 nuqta, tepada",s:"O'zbekcha «g'» kabi (g'isht).",w:"غُرْفَة",wt:"g'urfa",wm:"xona"},
+{c:"ف",n:"Fa",ar:"فَاء",t:"f",g:"f",d:"1 nuqta, tepada",s:"O'zbekcha «f» kabi.",w:"فِيل",wt:"fīl",wm:"fil"},
+{c:"ق",n:"Qof",ar:"قَاف",t:"q",g:"f",d:"2 nuqta, tepada",s:"O'zbekcha «q» (qalam) kabi, lekin tomoqning yanada chuqurligidan.",w:"قَلَم",wt:"qalam",wm:"qalam"},
+{c:"ك",n:"Kof",ar:"كَاف",t:"k",d:"Nuqtasiz",s:"O'zbekcha «k» kabi (kitob).",w:"كِتَاب",wt:"kitāb",wm:"kitob"},
+{c:"ل",n:"Lam",ar:"لَام",t:"l",d:"Nuqtasiz",s:"O'zbekcha «l» kabi.",w:"لَيْمُون",wt:"laymūn",wm:"limon"},
+{c:"م",n:"Mim",ar:"مِيم",t:"m",d:"Nuqtasiz",s:"O'zbekcha «m» kabi.",w:"مَدْرَسَة",wt:"madrasa",wm:"maktab"},
+{c:"ن",n:"Nun",ar:"نُون",t:"n",g:"b",d:"1 nuqta, tepada",s:"O'zbekcha «n» kabi.",w:"نَجْم",wt:"najm",wm:"yulduz"},
+{c:"ه",n:"Ha (yengil)",ar:"هَاء",t:"h",d:"Nuqtasiz",s:"Yengil «h», o'zbekcha «h» kabi (hayot).",w:"هِلَال",wt:"hilāl",wm:"yangi oy"},
+{c:"و",n:"Vov",ar:"وَاو",t:"v",d:"Nuqtasiz",nc:1,s:"Undosh bo'lsa «v», cho'ziq unli bo'lsa uzun «u» deb o'qiladi.",w:"وَرْد",wt:"vard",wm:"atirgul"},
+{c:"ي",n:"Ya",ar:"يَاء",t:"y",g:"b",d:"2 nuqta, pastda",s:"Undosh bo'lsa «y», cho'ziq unli bo'lsa uzun «i» deb o'qiladi.",w:"يَد",wt:"yad",wm:"qo'l"}
+];
+
+/* Ruscha tushuntirishlar (L bilan bir xil tartibda): n = harf nomi, s = qanday o'qiladi, w = so'z ma'nosi */
+var RU=[
+{n:"Алиф",s:"Эта буква обозначает долгий звук «а». В начале слова вместе со знаком хамза она читается как «а», «и» или «у».",w:"мама"},
+{n:"Ба",s:"Читается как русский звук «б».",w:"дом"},
+{n:"Та",s:"Читается как русский звук «т».",w:"яблоко"},
+{n:"Са",s:"Кончик языка слегка прикусывается между зубами, и произносится мягкий звук «с».",w:"лиса"},
+{n:"Джим",s:"Читается как «дж», например, в слове «джинсы».",w:"верблюд"},
+{n:"Ха глубокая",s:"Глубокий звук «х», который идёт из горла, как будто вы дышите на стекло. Он глубже и мягче, чем русское «х». Послушайте его несколько раз.",w:"молоко"},
+{n:"Ха",s:"Читается как русский звук «х», например, в слове «хлеб».",w:"хлеб"},
+{n:"Даль",s:"Читается как русский звук «д».",w:"урок"},
+{n:"Заль",s:"Кончик языка слегка прикусывается между зубами, и произносится звонкий звук «з».",w:"золото"},
+{n:"Ра",s:"Читается как русский звук «р». Кончик языка вибрирует.",w:"мужчина"},
+{n:"Зай",s:"Читается как русский звук «з».",w:"цветок"},
+{n:"Син",s:"Читается как русский звук «с».",w:"рыба"},
+{n:"Шин",s:"Читается как русский звук «ш».",w:"солнце"},
+{n:"Сад",s:"Твёрдый, тяжёлый звук «с». Язык оттягивается назад, а рот как будто наполнен.",w:"утро"},
+{n:"Дад",s:"Твёрдый, тяжёлый звук «д». Рот как будто наполнен.",w:"лягушка"},
+{n:"Та твёрдая",s:"Твёрдый, тяжёлый звук «т». Рот как будто наполнен.",w:"ребёнок"},
+{n:"За твёрдая",s:"Твёрдый, тяжёлый звук «з». Кончик языка находится между зубами, а рот как будто наполнен.",w:"конверт"},
+{n:"Айн",s:"Звук из самой глубины горла: слегка сожмите горло и произнесите «а». В русском языке такого звука нет, поэтому его нужно много повторять.",w:"глаз"},
+{n:"Гайн",s:"Горловой звук «г», похожий на картавое «р».",w:"комната"},
+{n:"Фа",s:"Читается как русский звук «ф».",w:"слон"},
+{n:"Каф глубокий",s:"Звук «к», но произносится глубже, из задней части горла.",w:"ручка"},
+{n:"Каф",s:"Читается как русский звук «к».",w:"книга"},
+{n:"Лям",s:"Читается как русский звук «л».",w:"лимон"},
+{n:"Мим",s:"Читается как русский звук «м».",w:"школа"},
+{n:"Нун",s:"Читается как русский звук «н».",w:"звезда"},
+{n:"Ха лёгкая",s:"Лёгкий звук «х», как простой выдох.",w:"молодой месяц"},
+{n:"Вав",s:"Если это согласный, читается как «в». Если это долгий гласный, читается как протяжное «у».",w:"роза"},
+{n:"Я",s:"Если это согласный, читается как «й». Если это долгий гласный, читается как протяжное «и».",w:"рука"}
+];
+
+var GREET=[
+{a:"مَرْحَبًا",t:"marhaban",m:"Salom"},
+{a:"السَّلَامُ عَلَيْكُمْ",t:"as-salāmu alaykum",m:"Assalomu alaykum"},
+{a:"صَبَاحُ الْخَيْرِ",t:"sabāhul xayr",m:"Xayrli tong"},
+{a:"شُكْرًا",t:"shukran",m:"Rahmat"},
+{a:"نَعَمْ",t:"na'am",m:"Ha"},
+{a:"لَا",t:"lā",m:"Yo'q"}
+];
+var HOME=[
+{a:"أُمّ",t:"umm",m:"Ona"},
+{a:"أَب",t:"ab",m:"Ota"},
+{a:"بَيْت",t:"bayt",m:"Uy"},
+{a:"كِتَاب",t:"kitāb",m:"Kitob"},
+{a:"مَاء",t:"mā'",m:"Suv"},
+{a:"خُبْز",t:"xubz",m:"Non"}
+];
+
+var FATHA="َ",KASRA="ِ",DAMMA="ُ",SUKUN="ْ",SHADDA="ّ",FATHATAN="ً";
+
+var SPK='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+var CHECK='<svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';
+
+var MUTE='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm13.6 3 2.4-2.4-1.4-1.4-2.4 2.4-2.4-2.4-1.4 1.4 2.4 2.4-2.4 2.4 1.4 1.4 2.4-2.4 2.4 2.4 1.4-1.4z"/></svg>';
+
+/* ---------- Holat ---------- */
+var KEY="alifba-v1";
+var store={learned:[],best:0,sound:true};
+try{
+  var raw=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(raw&&Array.isArray(raw.learned)){store={learned:raw.learned.filter(function(i){return i>=0&&i<L.length}),best:+raw.best||0,sound:raw.sound!==false};}
+}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+function has(i){return store.learned.indexOf(i)>-1;}
+
+var quiz=null,quizScope="all",demo=1;
+var current="",route={tab:"harflar",letter:null};
+
+/* ---------- Lotin yozuvini kirillga o'tkazish (o'zbekcha) ---------- */
+var CYR={a:"а",b:"б",c:"к",d:"д",f:"ф",g:"г",h:"ҳ",i:"и",j:"ж",k:"к",l:"л",m:"м",n:"н",o:"о",p:"п",q:"қ",r:"р",s:"с",t:"т",u:"у",v:"в",w:"в",x:"х",z:"з","ā":"о","ī":"и","ū":"у"};
+function isAp(x){return x==="'"||x==="’"||x==="ʻ"||x==="ʼ";}
+function cyrUp(ch,cap){return cap?ch.toUpperCase():ch;}
+function cyrWord(w){
+  var out="",i=0,n=w.length;
+  while(i<n){
+    var c=w.charAt(i),lc=c.toLowerCase(),cap=c!==lc;
+    var nx=(w.charAt(i+1)||"").toLowerCase(),n2=w.charAt(i+2)||"";
+    if(lc==="o"&&isAp(w.charAt(i+1))){out+=cyrUp("ў",cap);i+=2;continue;}
+    if(lc==="g"&&isAp(w.charAt(i+1))){out+=cyrUp("ғ",cap);i+=2;continue;}
+    if(lc==="s"&&nx==="h"){out+=cyrUp("ш",cap);i+=2;continue;}
+    if(lc==="c"&&nx==="h"){out+=cyrUp("ч",cap);i+=2;continue;}
+    if(lc==="y"){
+      if(nx==="o"&&!isAp(n2)){out+=cyrUp("ё",cap);i+=2;continue;}
+      if(nx==="u"){out+=cyrUp("ю",cap);i+=2;continue;}
+      if(nx==="a"){out+=cyrUp("я",cap);i+=2;continue;}
+      if(nx==="e"){out+=cyrUp("е",cap);i+=2;continue;}
+      out+=cyrUp("й",cap);i++;continue;
+    }
+    if(lc==="e"){out+=cyrUp(i===0?"э":"е",cap);i++;continue;}
+    if(isAp(c)){out+="ъ";i++;continue;}
+    out+=cyrUp(CYR[lc]||c,cap);i++;
+  }
+  return out;
+}
+function toCyr(s){
+  return String(s).replace(/[A-Za-zāīūĀĪŪ'’ʻʼ]+/g,function(w){
+    return /[A-Za-zāīūĀĪŪ]/.test(w)?cyrWord(w):w.replace(/['’ʻʼ]/g,"ъ");
+  });
+}
+function cyrDom(root){
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),nodes=[],nd;
+  while((nd=walker.nextNode()))nodes.push(nd);
+  nodes.forEach(function(t){
+    var p=t.parentNode?t.parentNode.nodeName:"";
+    if(p==="SCRIPT"||p==="STYLE")return;
+    if(/[A-Za-zāīūĀĪŪ'’ʻʼ]/.test(t.nodeValue))t.nodeValue=toCyr(t.nodeValue);
+  });
+  var els=root.querySelectorAll("[aria-label],[title]");
+  for(var k=0;k<els.length;k++){
+    ["aria-label","title"].forEach(function(a){
+      var v=els[k].getAttribute(a);
+      if(v&&/[A-Za-z]/.test(v))els[k].setAttribute(a,toCyr(v));
+    });
+  }
+}
+
+/* ---------- Yordamchilar ---------- */
+function $(s){return document.querySelector(s);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var tt;
+function toast(m){var el=$("#toast");el.textContent=toCyr(m);el.hidden=false;clearTimeout(tt);tt=setTimeout(function(){el.hidden=true;},5000);}
+function forms(l){
+  var T="ـ";
+  if(l.nc)return{iso:l.c,ini:l.c,med:T+l.c,fin:T+l.c};
+  return{iso:l.c,ini:l.c+T,med:T+l.c+T,fin:T+l.c};
+}
+function hl(word,letter){
+  var base=letter==="ا"?"[اأإآ]":letter;
+  var re=new RegExp("("+base+"[\\u064B-\\u065F\\u0670]*)","g");
+  return word.replace(re,'<span class="hit">$1</span>');
+}
+function pickVoice(vs,prefix){
+  for(var i=0;i<vs.length;i++){if((vs[i].lang||"").toLowerCase().replace("_","-").indexOf(prefix)===0)return vs[i];}
+  return null;
+}
+/* items: oddiy matn (arabcha o'qiladi) yoki {t:matn, lang:"ar"|"uz"} */
+function say(items,quiet){
+  if(!("speechSynthesis" in window)){if(!quiet)toast("Bu qurilmada ovoz chiqarish ishlamaydi.");return;}
+  try{
+    var s=window.speechSynthesis;s.cancel();
+    var list=(Array.isArray(items)?items:[items]).map(function(x){return typeof x==="string"?{t:x,lang:"ar"}:x;});
+    var vs=s.getVoices();
+    var av=pickVoice(vs,"ar");
+    var rv=pickVoice(vs,"ru");
+    var needRu=list.some(function(x){return x.lang==="ru";});
+    var needAr=list.some(function(x){return x.lang==="ar";});
+    var skipRu=needRu&&vs.length>0&&!rv;
+    if(!quiet&&vs.length){
+      if(skipRu){
+        toast("Telefoningizda ruscha ovoz topilmadi, shuning uchun ruscha qismi o'qilmaydi. Matnni pastdan o'qing yoki sozlamalardan rus tili ovozini yuklab oling.");
+      }else if(needAr&&!av){
+        toast("Telefoningizda arabcha ovoz topilmadi. Sozlamalardan arab tili ovozini yuklab oling.");
+      }
+    }
+    if(skipRu)list=list.filter(function(x){return x.lang!=="ru";});
+    list.forEach(function(x){
+      var isRu=x.lang==="ru";
+      var v=isRu?rv:av;
+      var u=new SpeechSynthesisUtterance(x.t);
+      u.lang=isRu?(v?v.lang:"ru-RU"):"ar-SA";
+      u.rate=isRu?0.9:0.7;
+      if(v)u.voice=v;
+      s.speak(u);
+    });
+  }catch(err){if(!quiet)toast("Ovozni chiqarib bo'lmadi.");}
+}
+function clean(x){
+  return x.replace(/[؀-ۿ]/g,"").replace(/\(\s*\)/g,"").replace(/[«»]/g,"")
+    .replace(/ā/g,"a").replace(/ī/g,"i").replace(/ū/g,"u").replace(/\s{2,}/g," ").trim();
+}
+function dotText(d){
+  var m=/^(\d) nuqta, (pastda|tepada)$/.exec(d);
+  if(!m)return "У этой буквы нет точек.";
+  var pos=m[2]==="pastda"?"Под буквой":"Над буквой";
+  var n={"1":"одна точка","2":"две точки","3":"три точки"}[m[1]];
+  return pos+" "+n+".";
+}
+function lessonText(i){
+  return lessonParts(i).map(function(x){
+    return x.lang==="ar"?'<span class="ar" lang="ar" style="font-size:1.3rem">'+x.t+'</span>':x.t;
+  }).join(" ");
+}
+/* Har bir ovozli tushuntirish "Онажоним" (Onajonim) deb boshlanadi */
+function lessonParts(i){
+  var l=L[i],r=RU[i];
+  var txt=r.s+" "+dotText(l.d)+(l.nc?" Эта буква не соединяется со следующей.":"");
+  return [
+    {t:"Онажоним, это буква "+r.n+".",lang:"ru"},
+    {t:l.ar,lang:"ar"},
+    {t:txt,lang:"ru"},
+    {t:"Пример слова:",lang:"ru"},
+    {t:l.w,lang:"ar"},
+    {t:"Это слово означает "+r.w+".",lang:"ru"}
+  ];
+}
+function auto(t){if(store.sound)say(t,true);}
+
+/* ---------- Ko'rinishlar ---------- */
+function viewLetters(){
+  var done=store.learned.length;
+  var next=-1;
+  for(var k=0;k<L.length;k++){if(!has(k)){next=k;break;}}
+  var cta=next===-1
+    ?'<button class="btn block" data-go="mashq">Hammasi o\'rganildi. Mashqqa o\'tish</button>'
+    :'<button class="btn block" data-go="harf-'+(next+1)+'">'+(done?'Davom etish':'Boshlash')+': <span class="ar" lang="ar" style="font-size:1.6rem;line-height:1.2">'+L[next].c+'</span> '+L[next].n+'</button>';
+  var tiles=L.map(function(l,i){
+    return '<button class="tile hu hue'+(i%6)+(has(i)?' done':'')+'" data-go="harf-'+(i+1)+'" aria-label="'+l.n+(has(i)?", o'rganilgan":"")+'">'
+      +'<span class="no">'+(i+1)+'</span>'+(has(i)?CHECK:'')
+      +'<span class="g" lang="ar">'+l.c+'</span><span class="nm">'+l.n+'</span></button>';
+  }).join("");
+  return '<section class="card">'
+    +'<p class="hello">Assalomu alaykum, onajon! Bugun yangi harflarni o\'rganamiz.</p>'
+    +'<h1>28 ta arab harfi</h1>'
+    +'<p class="muted">Arabcha o\'ngdan chapga o\'qiladi, shuning uchun harflar ham o\'ng tomondan boshlab joylashgan. Kuniga 2 yoki 3 ta harf o\'rgansangiz, ikki haftada butun alifbo tugaydi.</p>'
+    +'<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="28" aria-valuenow="'+done+'"><i style="width:'+Math.round(done/28*100)+'%"></i></div>'
+    +'<p class="muted s">'+done+' / 28 harf o\'rganildi</p>'
+    +cta
+    +'</section>'
+    +'<div class="grid" dir="rtl">'+tiles+'</div>';
+}
+
+function viewDetail(i){
+  var l=L[i],f=forms(l),d=has(i);
+  var labs=["Yakka","Boshida","O'rtada","Oxirida"],vals=[f.iso,f.ini,f.med,f.fin];
+  var fh=vals.map(function(v,k){return '<div class="form"><div class="g ar" lang="ar">'+v+'</div><div class="lb">'+labs[k]+'</div></div>';}).join("");
+  var sims=[];
+  for(var j=0;j<L.length;j++){if(j!==i&&l.g&&L[j].g===l.g)sims.push(j);}
+  var simH=sims.length?'<section class="card"><h2>Shakli o\'xshash harflar</h2><p class="muted s">Ular asosan nuqtalari bilan farqlanadi. Bosib, solishtirib ko\'ring.</p><div class="sims">'
+    +sims.map(function(j){return '<button class="sim" data-go="harf-'+(j+1)+'"><span class="g" lang="ar">'+L[j].c+'</span>'+L[j].n+'</button>';}).join("")+'</div></section>':'';
+  return '<div class="row between"><button class="link" data-go="harflar">← Barcha harflar</button><span class="muted">'+(i+1)+' / 28</span></div>'
+    +'<section class="card center hero">'
+      +'<div class="big" lang="ar" dir="rtl">'+l.c+'</div>'
+      +'<h1>'+l.n+'</h1>'
+      +'<p class="muted">Arabcha nomi: <span class="ar" lang="ar" style="font-size:1.4rem">'+l.ar+'</span></p>'
+      +'<div class="row" style="justify-content:center;flex-wrap:wrap"><button class="btn" data-say="'+l.ar+'">'+SPK+' Harf nomi</button>'
+      +'<button class="btn ghost" data-sayall="'+i+'">'+SPK+' Harf va so\'z</button></div>'
+    +'</section>'
+    +'<section class="card"><h2>Qanday o\'qiladi</h2><p>'+l.s+'</p><p class="muted s">Nuqtalari: '+l.d+'</p>'
+      +'<button class="btn block" style="margin-top:12px" data-explain="'+i+'">'+SPK+' Tushuntirishni tinglash</button>'
+      +'<details style="margin-top:12px"><summary class="muted s" style="cursor:pointer;min-height:44px;display:flex;align-items:center">Ovozli tushuntirish matni</summary><p class="note">'+lessonText(i)+'</p></details></section>'
+    +'<section class="card"><h2>Harfning to\'rt shakli</h2><p class="muted s">Arab harfi so\'zdagi o\'rniga qarab shaklini o\'zgartiradi.</p>'
+      +'<div class="forms">'+fh+'</div>'
+      +(l.nc?'<p class="note" style="margin-top:12px">Bu harf faqat o\'zidan oldingi harfga ulanadi, keyingisiga ulanmaydi. Shuning uchun «boshida» shakli yakka shaklga, «o\'rtada» shakli «oxirida» shakliga o\'xshaydi.</p>':'')
+    +'</section>'
+    +'<section class="card"><h2>So\'z misoli</h2>'
+      +'<div class="word ar" lang="ar">'+hl(l.w,l.c)+'</div>'
+      +'<div class="wm"><div><b>'+l.wt+'</b><span class="muted">'+l.wm+'</span></div>'
+      +'<button class="icon" data-say="'+l.w+'" aria-label="So\'zni tinglash">'+SPK+'</button></div>'
+    +'</section>'
+    +simH
+    +'<button class="btn block'+(d?' ok':'')+'" data-learn="'+i+'">'+(d?"O'rganildi ✓ (bekor qilish)":"O'rgandim")+'</button>'
+    +'<div class="two"><button class="btn ghost" data-go="harf-'+i+'"'+(i===0?' disabled':'')+'>← Oldingi</button>'
+    +'<button class="btn ghost" data-go="harf-'+(i+2)+'"'+(i===L.length-1?' disabled':'')+'>Keyingi →</button></div>';
+}
+
+function demoRows(){
+  var l=L[demo],c=l.c,t=l.t;
+  var rows=[
+    {g:c+FATHA,n:"Fatha",h:"Harf tepasidagi kichik qiya chiziq. «a» tovushi.",s:t+"a"},
+    {g:c+KASRA,n:"Kasra",h:"Harf ostidagi kichik qiya chiziq. «i» tovushi.",s:t+"i"},
+    {g:c+DAMMA,n:"Damma",h:"Harf tepasidagi kichik «و» shakli. «u» tovushi.",s:t+"u"},
+    {g:c+SUKUN,n:"Sukun",h:"Harf tepasidagi kichik doira. Unli yo'q, harf bitta undosh bo'lib o'qiladi.",s:t},
+    {g:c+FATHA+SHADDA,n:"Shadda",h:"Harf tepasidagi kichik «ш» shakli. Harf ikki marta aytiladi (qo'sh undosh).",s:t+t+"a"},
+    {g:c+FATHATAN,n:"Tanvin",h:"Ikkita fatha. So'z oxirida «-an» tovushini beradi.",s:t+"an"},
+    {g:c+FATHA+"ا",n:"Cho'ziq a",h:"Fatha va alif. Tovush ikki baravar cho'ziladi.",s:t+"ā"},
+    {g:c+KASRA+"ي",n:"Cho'ziq i",h:"Kasra va ya. Tovush ikki baravar cho'ziladi.",s:t+"ī"},
+    {g:c+DAMMA+"و",n:"Cho'ziq u",h:"Damma va vov. Tovush ikki baravar cho'ziladi.",s:t+"ū"}
+  ];
+  return rows.map(function(r){
+    return '<div class="urow"><div class="ug" lang="ar" dir="rtl">'+r.g+'</div><div><b>'+r.n+'</b><div class="muted s">'+r.h+'</div></div><div class="us">'+r.s+'</div></div>';
+  }).join("");
+}
+function viewVowels(){
+  var opts=L.map(function(l,i){return i===0?'':'<option value="'+i+'"'+(i===demo?' selected':'')+'>'+l.c+'   '+l.n+'</option>';}).join("");
+  return '<section class="card"><h1>Unlilar (harakatlar)</h1>'
+    +'<p class="muted">Arab harflarining o\'zi undosh tovush. Unlilar harf ustiga yoki ostiga qo\'yiladigan kichik belgilar bilan beriladi. Kitoblarda ko\'pincha bu belgilar yozilmaydi, o\'rganishda esa ular juda foydali.</p></section>'
+    +'<section class="card"><label for="demoLetter">Harfni tanlang va hamma belgilarni ko\'ring</label>'
+    +'<select id="demoLetter">'+opts+'</select>'
+    +'<div id="demoOut">'+demoRows()+'</div></section>';
+}
+
+function wordList(title,list,key){
+  return '<section class="card"><div class="wm" style="margin-bottom:6px"><h2 style="margin:0">'+title+'</h2><button class="btn ghost" style="min-height:44px;padding:8px 14px" data-sayseq="'+key+'">'+SPK+' Hammasi</button></div>'+list.map(function(w){
+    return '<div class="wrow"><div class="wa ar" lang="ar">'+w.a+'</div>'
+      +'<div class="wm"><div><b>'+w.t+'</b><span class="muted">'+w.m+'</span></div>'
+      +'<button class="icon" data-say="'+w.a+'" aria-label="Tinglash">'+SPK+'</button></div></div>';
+  }).join("")+'</section>';
+}
+function viewWords(){
+  return '<section class="card"><h1>Birinchi so\'zlar</h1><p class="muted">Harflarni o\'rgana boshlagach, shu so\'zlarni o\'qib ko\'ring. Avval o\'zingiz o\'qing, keyin tinglash tugmasini bosing.</p></section>'
+    +wordList("Salomlashish va oddiy so'zlar",GREET,"g")
+    +wordList("Oila va uy",HOME,"h");
+}
+
+function makeOpts(i){
+  var g=L[i].g,same=[],rest=[];
+  for(var j=0;j<L.length;j++){
+    if(j===i)continue;
+    if(g&&L[j].g===g)same.push(j);else rest.push(j);
+  }
+  var picks=shuffle(same).slice(0,2).concat(shuffle(rest)).slice(0,3);
+  return shuffle([i].concat(picks));
+}
+function startQuiz(){
+  var all=L.map(function(_,i){return i;});
+  var pool=(quizScope==="learned"&&store.learned.length>=4)?store.learned.slice():all;
+  var ids=shuffle(pool).slice(0,10);
+  quiz={list:ids.map(function(i){return{i:i,type:Math.random()<0.5?"name":"glyph",opts:makeOpts(i)};}),k:0,score:0,pick:null,wrong:[]};
+}
+function finishQuiz(){
+  var pct=Math.round(quiz.score/quiz.list.length*100);
+  if(pct>store.best){store.best=pct;save();}
+}
+function viewQuiz(){
+  if(!quiz){
+    var n=store.learned.length;
+    return '<section class="card"><h1>Mashq</h1>'
+      +'<p class="muted">10 ta savol. Harfni ko\'rib nomini toping yoki nomiga qarab harfni toping. Xato javobda to\'g\'risi ko\'rsatiladi.</p>'
+      +'<div class="chips"><button class="chip'+(quizScope==="all"?" on":"")+'" data-scope="all">Barcha harflar</button>'
+      +'<button class="chip'+(quizScope==="learned"?" on":"")+'" data-scope="learned"'+(n<4?" disabled":"")+'>O\'rganilganlar ('+n+')</button></div>'
+      +(n<4?'<p class="note" style="margin-top:12px">«O\'rganilganlar» 4 ta harf o\'rgangach ochiladi.</p>':'')
+      +(store.best?'<p class="muted" style="margin-top:12px">Eng yaxshi natija: <b>'+store.best+'%</b></p>':'')
+      +'<div style="margin-top:14px"><button class="btn block" data-qstart="1">Boshlash</button></div></section>';
+  }
+  var len=quiz.list.length;
+  if(quiz.k>=len){
+    var pct=Math.round(quiz.score/len*100);
+    var msg=pct>=90?"Ajoyib natija!":pct>=60?"Yaxshi, davom eting.":"Harflarni yana bir ko'rib chiqib, qayta urinib ko'ring.";
+    var wrong=quiz.wrong.length?'<section class="card"><h2>Xato qilingan harflar</h2><div class="sims">'
+      +quiz.wrong.filter(function(v,x,a){return a.indexOf(v)===x;}).map(function(j){return '<button class="sim" data-go="harf-'+(j+1)+'"><span class="g" lang="ar">'+L[j].c+'</span>'+L[j].n+'</button>';}).join("")
+      +'</div></section>':'';
+    return '<section class="card center"><p class="muted">Natija</p><div class="score">'+quiz.score+' / '+len+'</div><p>'+msg+'</p></section>'
+      +wrong
+      +'<div class="two"><button class="btn" data-qstart="1">Qayta mashq</button><button class="btn ghost" data-go="harflar">Harflarga</button></div>';
+  }
+  var q=quiz.list[quiz.k],l=L[q.i],answered=quiz.pick!==null;
+  var head='<div class="row between"><span class="muted">Savol '+(quiz.k+1)+' / '+len+'</span><span class="muted">To\'g\'ri: '+quiz.score+'</span></div>'
+    +'<div class="bar"><i style="width:'+Math.round(quiz.k/len*100)+'%"></i></div>';
+  var prompt=q.type==="name"
+    ?'<section class="card center"><p class="muted">Bu qaysi harf?</p><div class="big" lang="ar" dir="rtl" style="font-size:6rem">'+l.c+'</div></section>'
+    :'<section class="card center"><p class="muted">Qaysi harf?</p><h1 style="margin:0">'+l.n+'</h1></section>';
+  var opts=q.opts.map(function(j){
+    var cls="opt"+(q.type==="glyph"?" glyph":"");
+    if(answered){if(j===q.i)cls+=" ok";else if(j===quiz.pick)cls+=" no";}
+    var inner=q.type==="glyph"?'<span lang="ar" dir="rtl">'+L[j].c+'</span>':L[j].n;
+    return '<button class="'+cls+'" data-qpick="'+j+'"'+(answered?" disabled":"")+'>'+inner+'</button>';
+  }).join("");
+  var fb="";
+  if(answered){
+    fb=quiz.pick===q.i
+      ?'<p class="fb ok">To\'g\'ri!</p>'
+      :'<p class="fb no">Xato. To\'g\'ri javob: '+(q.type==="glyph"?'<span class="ar" lang="ar" style="font-size:1.8rem">'+l.c+'</span> ':'')+l.n+'</p>';
+    fb+='<button class="btn block" data-qnext="1">'+(quiz.k===len-1?"Natijani ko'rish":"Keyingi")+'</button>';
+  }
+  return head+prompt+'<div class="opts">'+opts+'</div>'+fb;
+}
+
+/* ---------- Chizish ---------- */
+function render(){
+  var tabs=document.querySelectorAll("#tabs button");
+  for(var i=0;i<tabs.length;i++){
+    if(tabs[i].getAttribute("data-go")===route.tab)tabs[i].setAttribute("aria-current","page");
+    else tabs[i].removeAttribute("aria-current");
+  }
+  $("#pill").textContent=store.learned.length+" / 28";
+  var sb=$("#snd");
+  sb.innerHTML=store.sound?SPK:MUTE;
+  sb.setAttribute("aria-label",store.sound?"Ovoz yoqilgan. O'chirish":"Ovoz o'chirilgan. Yoqish");
+  var h;
+  if(route.tab==="harflar")h=route.letter==null?viewLetters():viewDetail(route.letter);
+  else if(route.tab==="unlilar")h=viewVowels();
+  else if(route.tab==="sozlar")h=viewWords();
+  else h=viewQuiz();
+  var a=$("#app");
+  a.className="stack"+(route.tab==="harflar"&&route.letter!=null?" hue"+(route.letter%6):"");
+  a.innerHTML=h;
+  cyrDom(document.body);
+}
+function parse(h){
+  var m=/^harf-(\d+)$/.exec(h);
+  if(m&&+m[1]>=1&&+m[1]<=L.length)return{tab:"harflar",letter:+m[1]-1};
+  if(h==="unlilar"||h==="sozlar"||h==="mashq")return{tab:h,letter:null};
+  return{tab:"harflar",letter:null};
+}
+function go(h){
+  current=h;route=parse(h);render();window.scrollTo(0,0);
+  try{location.hash=h;}catch(e){}
+  try{if("speechSynthesis" in window)window.speechSynthesis.cancel();}catch(e){}
+  if(route.tab==="harflar"&&route.letter!=null)auto(L[route.letter].ar);
+}
+
+/* ---------- Hodisalar ---------- */
+document.addEventListener("click",function(e){
+  var el=e.target.closest("[data-go],[data-say],[data-sayall],[data-sayseq],[data-explain],[data-sound],[data-learn],[data-scope],[data-qstart],[data-qpick],[data-qnext]");
+  if(!el||el.disabled)return;
+  var d=el.dataset;
+  if(d.go!==undefined){go(d.go);return;}
+  if(d.say!==undefined){say(d.say);return;}
+  if(d.explain!==undefined){say(lessonParts(+d.explain));return;}
+  if(d.sayall!==undefined){var ll=L[+d.sayall];say([ll.ar,ll.w]);return;}
+  if(d.sayseq!==undefined){say((d.sayseq==="g"?GREET:HOME).map(function(w){return w.a;}));return;}
+  if(d.sound!==undefined){
+    store.sound=!store.sound;save();
+    if(!store.sound&&"speechSynthesis" in window){try{window.speechSynthesis.cancel();}catch(err){}}
+    render();
+    toast(store.sound?"Ovoz yoqildi. Harf ochilganda o'qib beriladi.":"Ovoz o'chirildi. Tinglash tugmalari ishlayveradi.");
+    return;
+  }
+  if(d.learn!==undefined){
+    var i=+d.learn,k=store.learned.indexOf(i);
+    if(k>-1)store.learned.splice(k,1);else{store.learned.push(i);store.learned.sort(function(a,b){return a-b;});}
+    save();render();
+    var b=$("[data-learn]");if(b)b.focus();
+    return;
+  }
+  if(d.scope!==undefined){quizScope=d.scope;render();return;}
+  if(d.qstart!==undefined){startQuiz();render();window.scrollTo(0,0);return;}
+  if(d.qpick!==undefined){
+    if(!quiz||quiz.pick!==null)return;
+    var q=quiz.list[quiz.k];quiz.pick=+d.qpick;
+    if(quiz.pick===q.i)quiz.score++;else quiz.wrong.push(q.i);
+    render();
+    auto(L[q.i].ar);
+    return;
+  }
+  if(d.qnext!==undefined){
+    quiz.k++;quiz.pick=null;
+    if(quiz.k>=quiz.list.length)finishQuiz();
+    render();window.scrollTo(0,0);return;
+  }
+});
+document.addEventListener("change",function(e){
+  if(e.target&&e.target.id==="demoLetter"){
+    demo=+e.target.value;
+    $("#demoOut").innerHTML=demoRows();
+    cyrDom($("#demoOut"));
+  }
+});
+window.addEventListener("hashchange",function(){
+  var h=location.hash.replace("#","");
+  if(h!==current){current=h;route=parse(h);render();window.scrollTo(0,0);}
+});
+
+current=location.hash.replace("#","");
+route=parse(current);
+render();
+})();
+</script>
+
+</body></html>
